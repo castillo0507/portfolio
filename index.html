@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jin - Future-Proof Portfolio</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script>
+      const e = React.createElement;
+      const { useState } = React;
+
+      function GrowthSection() {
+        const [activeTab, setActiveTab] = useState('frontend');
+        const [expandedItem, setExpandedItem] = useState(null);
+
+        const learningData = {
+          frontend: [
+            { name: 'React fundamentals & hooks', progress: 75, details: 'Building component-based UIs, managing state, custom hooks' },
+            { name: 'JavaScript ES6+', progress: 80, details: 'Arrow functions, destructuring, async/await, modules' },
+            { name: 'CSS animations & transitions', progress: 70, details: 'Creating smooth, interactive UI elements' },
+            { name: 'UI/UX design best practices', progress: 65, details: 'User-centered design, accessibility, responsive layouts' }
+          ],
+          backend: [
+            { name: 'REST API & GraphQL integration', progress: 60, details: 'Building and consuming APIs, data fetching' },
+            { name: 'Node.js & Express basics', progress: 55, details: 'Server-side JavaScript, routing, middleware' },
+            { name: 'Database design (SQL)', progress: 65, details: 'Relational databases, queries, optimization' },
+            { name: 'Authentication & security', progress: 50, details: 'User authentication, JWT tokens, data protection' }
+          ],
+          tools: [
+            { name: 'Next.js framework & optimization', progress: 70, details: 'Server-side rendering, static generation, API routes' },
+            { name: 'Version control with Git', progress: 85, details: 'Commits, branches, collaboration, GitHub' },
+            { name: 'Deployment & DevOps', progress: 60, details: 'Vercel, hosting, CI/CD basics' },
+            { name: 'Testing & debugging', progress: 58, details: 'Unit tests, debugging tools, error handling' }
+          ]
+        };
+
+        const toggleItem = (item) => {
+          setExpandedItem(expandedItem === item ? null : item);
+        };
+
+        const renderTabContent = () => {
+          const items = learningData[activeTab] || [];
+          return e('div', { className: `tab-content active` },
+            items.map((item, idx) =>
+              e('div',
+                {
+                  key: idx,
+                  className: `learning-item ${expandedItem === item.name ? 'expanded' : ''}`,
+                  onClick: () => toggleItem(item.name)
+                },
+                e('div', null, item.name),
+                e('div', { className: 'progress-bar' },
+                  e('div', { className: 'progress-fill', style: { width: `${item.progress}%` } })
+                ),
+                e('div', { className: 'learning-details' }, item.details)
+              )
+            )
+          );
+        };
+
+        return e('section', { className: 'section' },
+          e('h2', null, 'Currently Learning'),
+          e('div', { className: 'growth-section' },
+            e('div', { className: 'tab-buttons' },
+              e('button',
+                {
+                  className: `tab-btn ${activeTab === 'frontend' ? 'active' : ''}`,
+                  onClick: () => { setActiveTab('frontend'); setExpandedItem(null); }
+                },
+                '💻 Frontend'
+              ),
+              e('button',
+                {
+                  className: `tab-btn ${activeTab === 'backend' ? 'active' : ''}`,
+                  onClick: () => { setActiveTab('backend'); setExpandedItem(null); }
+                },
+                '⚙️ Backend'
+              ),
+              e('button',
+                {
+                  className: `tab-btn ${activeTab === 'tools' ? 'active' : ''}`,
+                  onClick: () => { setActiveTab('tools'); setExpandedItem(null); }
+                },
+                '🛠️ Tools'
+              )
+            ),
+            renderTabContent()
+          )
+        );
+      }
+
+      function App() {
+        return e('div', null,
+          e('header', { className: 'header' },
+            e('div', { className: 'header-content' },
+              e('img', { src: 'https://via.placeholder.com/100/d9c5b0/5a4a3a?text=Jin', alt: 'Jin Profile', className: 'profile-photo' }),
+              e('div', null,
+                e('h1', null, "Hello, I'm Jin"),
+                e('p', null, 'I am an IT student passionate about building user-friendly web applications and continuously improving my development skills.')
+              )
+            ),
+            e('div', { className: 'button-group' },
+              e('a', { href: '#portfolio', className: 'btn btn-primary' }, '📱 View Portfolio'),
+              e('a', { href: 'mailto:your-email@example.com', className: 'btn btn-primary' }, '✉️ Get in Touch'),
+              e('a', { href: '#github', className: 'btn btn-secondary' }, '💻 GitHub'),
+              e('a', { href: '#linkedin', className: 'btn btn-secondary' }, '🔗 LinkedIn')
+            )
+          ),
+
+          e('section', { className: 'section' },
+            e('h2', null, 'The Big Three Projects'),
+            e('div', { className: 'projects' },
+              e('div', { className: 'card' },
+                e('h3', null, 'What I Know'),
+                e('p', null,
+                  e('strong', null, 'Student Management Website: '),
+                  'A full-featured system built with HTML, CSS, JavaScript, and a relational database to manage student information, grades, and enrollment records. Demonstrates proficiency in frontend development and database design.'
+                )
+              ),
+
+              e('div', { className: 'card' },
+                e('h3', null, 'What I Learned'),
+                e('p', null,
+                  e('strong', null, 'E-Commerce System: '),
+                  'A mini shopping platform where I mastered API integration, implemented cart functionality, and built checkout processing. This project deepened my understanding of real-world application architecture.'
+                )
+              ),
+
+              e('div', { className: 'card' },
+                e('h3', null, 'What I Aspire to Do'),
+                e('p', null,
+                  e('strong', null, 'Future Full-Stack Portfolio: '),
+                  'Building a complete portfolio using React or Next.js, deployed on Vercel with real-world features including authentication, dynamic data handling, and modern UI/UX patterns.'
+                )
+              )
+            )
+          ),
+
+          e(GrowthSection),
+
+          e('footer', { className: 'footer' },
+            e('p', null, '© 2026 Jin | Future-Proof Portfolio')
+          )
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(e(App));
+    </script>
+  </body>
+</html>
